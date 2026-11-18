@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestor de Puntuación</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding-top: 50px;
+      background-color: #f4f4f9;
+    }
+    .tarjeta {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 300px;
+    }
+    .stats {
+      font-size: 1.2rem;
+      margin: 1.5rem 0;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      color: white;
+    }
+    #btn-puntos { background-color: #28a745; }
+    #btn-vida { background-color: #dc3545; }
+    #btn-reiniciar { background-color: #6c757d; }
+    button:hover { opacity: 0.9; }
+  </style>
+</head>
+<body>
+
+  <div class="tarjeta">
+    <h2 id="nombre-jugador">Jugador</h2>
+    
+    <div class="stats">
+      <p>Puntos: <strong id="puntos">0</strong></p>
+      <p>Vidas: <strong id="vidas">3</strong></p>
+    </div>
+
+    <button id="btn-puntos">¡Sumar 100 Puntos!</button>
+    <button id="btn-vida">¡Recibir Daño (-1 Vida)!</button>
+    <button id="btn-reiniciar">Reiniciar Partida</button>
+  </div>
+
+  <script>
+    // 1. Referencias a los elementos del DOM
+    const elNombre = document.getElementById("nombre-jugador");
+    const elPuntos = document.getElementById("puntos");
+    const elVidas = document.getElementById("vidas");
+
+    // 2. Definición del objeto jugador
+    const jugador = {
+      nombre: "PixelKnight",
+      puntos: 0,
+      vidas: 3,
+
+      // Método auxiliar para sincronizar el objeto con la pantalla
+      actualizarPantalla() {
+        elNombre.textContent = this.nombre;
+        elPuntos.textContent = this.puntos;
+        elVidas.textContent = this.vidas;
+      },
+
+      ganarPuntos(cantidad) {
+        if (this.vidas > 0) {
+          this.puntos += cantidad;
+          this.actualizarPantalla();
+        }
+      },
+
+      perderVida() {
+        if (this.vidas > 0) {
+          this.vidas -= 1;
+          this.actualizarPantalla();
+        }
+        if (this.vidas === 0) {
+          alert("¡Game Over!");
+        }
+      },
+
+      reiniciar() {
+        this.puntos = 0;
+        this.vidas = 3;
+        this.actualizarPantalla();
+      }
+    };
+
+    // 3. Asignación de eventos a los botones
+    document.getElementById("btn-puntos").addEventListener("click", () => {
+      jugador.ganarPuntos(100);
+    });
+
+    document.getElementById("btn-vida").addEventListener("click", () => {
+      jugador.perderVida();
+    });
+
+    document.getElementById("btn-reiniciar").addEventListener("click", () => {
+      jugador.reiniciar();
+    });
+
+    // Inicializamos la vista con los datos del objeto al cargar
+    jugador.actualizarPantalla();
+  </script>
+
+</body>
+</html>
