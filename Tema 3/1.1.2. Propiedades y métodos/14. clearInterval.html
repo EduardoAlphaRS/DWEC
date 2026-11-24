@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio simple: clearInterval</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        #contador {
+            font-size: 48px;
+            font-weight: bold;
+            color: #333;
+            margin: 20px 0;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Uso de clearInterval</h1>
+    <p>Un contador automático que puedes iniciar y detener:</p>
+
+    <!-- Elemento donde mostraremos los números -->
+    <div id="contador">0</div>
+
+    <button onclick="iniciarCronometro()">Iniciar</button>
+    <button onclick="detenerCronometro()">Detener</button>
+
+    <script>
+        let segundos = 0;
+        let intervalo = null; // Variable para guardar la referencia del setInterval
+
+        function iniciarCronometro() {
+            // Evita que se creen múltiples intervalos si ya está corriendo
+            if (intervalo !== null) return;
+
+            // setInterval ejecuta una función repetidamente cada 1000ms (1 segundo)
+            intervalo = setInterval(() => {
+                segundos++;
+                document.getElementById("contador").textContent = segundos;
+            }, 1000);
+        }
+
+        function detenerCronometro() {
+            // clearInterval detiene el temporizador usando la referencia guardada
+            clearInterval(intervalo);
+            intervalo = null; // Reseteamos la variable para permitir reiniciar después
+        }
+    </script>
+
+</body>
+</html>

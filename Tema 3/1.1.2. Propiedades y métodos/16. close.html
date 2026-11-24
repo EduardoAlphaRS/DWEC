@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio simple: window.close</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Uso de window.close</h1>
+    <p>Haz clic en el botón para abrir una ventana secundaria y luego cerrarla desde dentro:</p>
+
+    <button onclick="abrirVentana()">Abrir Ventana y Cerrarla</button>
+
+    <script>
+        function abrirVentana() {
+            // Contenido de la ventana secundaria
+            const contenido = `
+                <!DOCTYPE html>
+                <html lang="es">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Ventana Secundaria</title>
+                    <style>
+                        body { font-family: Arial; text-align: center; margin-top: 50px; background: #fff0f0; }
+                        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #d9534f; color: white; border: none; border-radius: 4px; }
+                    </style>
+                </head>
+                <body>
+                    <h2>¡Hola soy una ventana emergente!</h2>
+                    <p>Haz clic en el botón para cerrarme automáticamente:</p>
+                    <button onclick="window.close()">Cerrar esta ventana</button>
+                </body>
+                </html>
+            `;
+
+            // Abrimos la ventana secundaria
+            const nuevaVentana = window.open('', '_blank', 'width=400,height=300');
+            nuevaVentana.document.write(contenido);
+            nuevaVentana.document.close();
+        }
+    </script>
+
+</body>
+</html>

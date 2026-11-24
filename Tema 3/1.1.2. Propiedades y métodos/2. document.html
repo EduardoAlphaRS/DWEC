@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio sencillo con document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="titulo">Uso de document.getElementById</h1>
+    <p id="miParrafo">Este texto cambiará cuando hagas clic en el botón.</p>
+    
+    <button onclick="cambiarMensaje()">Cambiar texto</button>
+
+    <script>
+        function cambiarMensaje() {
+            // Usamos 'document' para buscar el párrafo por su ID y cambiar su contenido
+            const parrafo = document.getElementById("miParrafo");
+            parrafo.textContent = "¡Hola! Has modificado esta página usando JavaScript y document.";
+        }
+    </script>
+
+</body>
+</html>

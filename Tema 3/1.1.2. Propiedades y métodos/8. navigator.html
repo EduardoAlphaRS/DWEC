@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio simple: window.navigator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .info-box {
+            background: #f1f1f1;
+            padding: 15px;
+            display: inline-block;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Uso de window.navigator</h1>
+    <p>Este objeto contiene información sobre el navegador y el entorno del usuario:</p>
+
+    <!-- Cuadro donde mostraremos los datos del navegador -->
+    <div class="info-box" id="infoBox">
+        Cargando datos...
+    </div>
+    <br>
+    <button onclick="mostrarUserAgent()">Ver User-Agent completo</button>
+
+    <script>
+        // Mostramos algunos datos básicos de navigator automáticamente al cargar
+        const infoBox = document.getElementById("infoBox");
+        infoBox.innerHTML = `
+            <strong>Idioma del navegador:</strong> ${navigator.language}<br>
+            <strong>¿Tiene conexión a internet?:</strong> ${navigator.onLine ? "Sí" : "No"}
+        `;
+
+        function mostrarUserAgent() {
+            // navigator.userAgent devuelve la firma técnica del navegador y sistema operativo
+            alert("User-Agent:\n" + navigator.userAgent);
+        }
+    </script>
+
+</body>
+</html>

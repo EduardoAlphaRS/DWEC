@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio simple: window.status</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        /* Estilo para simular la barra de estado abajo del todo */
+        #statusBar {
+            background-color: #eee;
+            border-top: 1px solid #ccc;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            font-family: monospace;
+            font-size: 14px;
+            color: #333;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Uso simulado de window.status</h1>
+    <p>Haz clic en los botones para cambiar el texto temporal de la barra de estado:</p>
+
+    <button onclick="cambiarEstado('Guardando archivo...')">Guardar</button>
+    <button onclick="cambiarEstado('Imprimiendo documento...')">Imprimir</button>
+    <button onclick="cambiarEstado('Listo')">Restaurar / Listo</button>
+
+    <!-- Barra de estado simulada -->
+    <div id="statusBar">Listo</div>
+
+    <script>
+        // Objeto que imita el comportamiento de window.status
+        const miVentana = {
+            _status: "Listo",
+
+            get status() {
+                return this._status;
+            },
+
+            set status(nuevoTexto) {
+                this._status = nuevoTexto;
+                // Actualiza visualmente la barra de estado simulada en el HTML
+                document.getElementById("statusBar").textContent = this._status;
+            }
+        };
+
+        // Función que asigna el texto a nuestra propiedad status
+        function cambiarEstado(texto) {
+            // Ajusta el texto de la barra de estado (ejecuta el 'set')
+            miVentana.status = texto;
+        }
+    </script>
+
+</body>
+</html>

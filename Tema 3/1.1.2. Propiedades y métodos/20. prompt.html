@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio simple: window.prompt</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+            background-color: #0275d8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #025aa5;
+        }
+        #saludo {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Uso de window.prompt</h1>
+    <p>Haz clic en el botón para introducir tu nombre en la ventana de diálogo:</p>
+
+    <button onclick="saludarUsuario()">Preguntar nombre</button>
+    
+    <div id="saludo"></div>
+
+    <script>
+        function saludarUsuario() {
+            // prompt abre una pequeña ventana con un cuadro de texto para el usuario
+            let nombre = prompt("¿Cómo te llamas?");
+
+            // Comprobamos si el usuario escribió algo y no pulsó "Cancelar"
+            if (nombre !== null && nombre.trim() !== "") {
+                document.getElementById("saludo").textContent = "¡Hola, " + nombre + "! Bienvenido.";
+            } else {
+                document.getElementById("saludo").textContent = "No introdujiste ningún nombre o cancelaste.";
+            }
+        }
+    </script>
+
+</body>
+</html>

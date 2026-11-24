@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio simple: window.location</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        #urlBox {
+            background: #f1f1f1;
+            padding: 10px;
+            display: inline-block;
+            border-radius: 5px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Uso de window.location</h1>
+    <p>Esta propiedad gestiona la información de la URL de la página:</p>
+
+    <!-- Caja donde mostraremos la URL -->
+    <div id="urlBox">Cargando URL...</div>
+    <br><br>
+
+    <button onclick="mostrarUrl()">Ver URL en alerta</button>
+    <button onclick="recargarPagina()">Recargar página</button>
+
+    <script>
+        // Muestra la URL completa automáticamente al cargar la página
+        document.getElementById("urlBox").textContent = window.location.href;
+
+        function mostrarUrl() {
+            // window.location.href devuelve la URL completa
+            alert("La URL actual es:\n" + window.location.href);
+        }
+
+        function recargarPagina() {
+            // location.reload() vuelve a cargar la página actual
+            location.reload();
+        }
+    </script>
+
+</body>
+</html>

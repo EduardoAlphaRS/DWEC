@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio window.parent en un solo archivo</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            text-align: center; 
+            margin-top: 40px; 
+            background-color: #f4f4f9; 
+        }
+        #mensajePadre { 
+            color: #d9534f; 
+            font-weight: bold; 
+            font-size: 18px; 
+        }
+        iframe { 
+            width: 80%; 
+            height: 160px; 
+            border: 2px dashed #666; 
+            margin-top: 20px; 
+            background: white; 
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Ventana Padre</h1>
+    <p id="mensajePadre">Este texto cambiará cuando pulses el botón de abajo.</p>
+    
+    <!-- Iframe integrado con srcdoc para evitar bloqueos del navegador -->
+    <iframe srcdoc="
+        <body style='font-family: Arial; text-align: center; background-color: #eef9ff; margin-top: 20px;'>
+            <h3>Soy un Iframe (Ventana Hija)</h3>
+            <p>Haz clic para modificar la página principal:</p>
+            <button onclick='window.parent.document.getElementById(&quot;mensajePadre&quot;).textContent = &quot;¡Éxito! Texto cambiado usando window.parent&quot;' style='padding: 8px 15px; cursor: pointer; background-color: #0275d8; color: white; border: none; border-radius: 4px;'>
+                Modificar Ventana Padre
+            </button>
+        </body>
+    "></iframe>
+
+</body>
+</html>

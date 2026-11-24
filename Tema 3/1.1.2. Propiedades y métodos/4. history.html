@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio simple: window.history</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Uso de window.history</h1>
+    <p>Usa los botones para interactuar con el historial del navegador:</p>
+
+    <button onclick="irAtras()">⬅️ Página Anterior</button>
+    <button onclick="irAdelante()">➡️ Página Siguiente</button>
+    <br><br>
+    <button onclick="verHistorial()">Ver tamaño del historial</button>
+
+    <script>
+        // Vuelve a la página anterior (equivale a pulsar la flecha de "Atrás" del navegador)
+        function irAtras() {
+            history.back();
+        }
+
+        // Avanza a la página siguiente (si ya habías retrocedido)
+        function irAdelante() {
+            history.forward();
+        }
+
+        // Muestra el número de páginas guardadas en el historial de esta pestaña
+        function verHistorial() {
+            alert("Hay " + history.length + " página(s) en el historial de esta sesión.");
+        }
+    </script>
+
+</body>
+</html>

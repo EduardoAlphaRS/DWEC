@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio simple: window.length</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 30px;
+        }
+        iframe {
+            width: 70%;
+            height: 60px;
+            border: 1px solid #ccc;
+            margin: 5px auto;
+            display: block;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Uso de window.length</h1>
+    <p>Esta página contiene dos iframes. Haz clic en el botón para contarlos:</p>
+
+    <!-- Dos iframes de ejemplo -->
+    <iframe srcdoc="<body style='font-family:sans-serif; text-align:center;'><p>Contenido del Iframe 1</p></body>"></iframe>
+    <iframe srcdoc="<body style='font-family:sans-serif; text-align:center;'><p>Contenido del Iframe 2</p></body>"></iframe>
+
+    <button onclick="contarFrames()">Obtener longitud (length)</button>
+
+    <script>
+        function contarFrames() {
+            // window.length (o simplemente length) devuelve el número de iframes de la ventana
+            alert("La propiedad window.length indica que hay " + window.length + " frame(s) en esta página.");
+        }
+    </script>
+
+</body>
+</html>

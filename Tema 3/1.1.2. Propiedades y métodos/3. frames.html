@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio simple: window.frames</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 30px;
+        }
+        iframe {
+            width: 80%;
+            height: 80px;
+            border: 2px solid #ccc;
+            margin: 10px auto;
+            display: block;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Uso de window.frames</h1>
+    <p>Esta página contiene dos iframes integrados. Haz clic en el botón para contarlos:</p>
+
+    <!-- Dos iframes de ejemplo -->
+    <iframe srcdoc="<body style='background:#f9f9f9; font-family:sans-serif; text-align:center;'><p>Contenido del Iframe 1</p></body>"></iframe>
+    <iframe srcdoc="<body style='background:#eef; font-family:sans-serif; text-align:center;'><p>Contenido del Iframe 2</p></body>"></iframe>
+
+    <button onclick="mostrarMarcos()">Contar Iframes</button>
+
+    <script>
+        function mostrarMarcos() {
+            // frames.length devuelve el número total de iframes en la ventana actual
+            const cantidad = window.frames.length;
+            alert("¡Se han encontrado " + cantidad + " iframes en esta página!");
+        }
+    </script>
+
+</body>
+</html>
