@@ -1,0 +1,38 @@
+host 	Cadena que contiene el nombre del servidor y el número del puerto, dentro de la URL.
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo location.host</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.6; max-width: 700px; margin: 2rem auto; }
+    code { background: #f4f4f4; padding: 0.2rem 0.4rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+  <h1>Información del host de la URL</h1>
+  <ul id="datos-url"></ul>
+
+  <script>
+    const lista = document.querySelector("#datos-url");
+
+    // En una URL como http://localhost:5500/host.html:
+    // - location.host     -> "localhost:5500" (servidor + puerto si no es el por defecto)
+    // - location.hostname -> "localhost" (solo el nombre/IP del servidor)
+    // - location.port     -> "5500" (solo el puerto, o "" si va por el puerto por defecto)
+    const host = window.location.host || "(vacío - p. ej. abriendo en file://)";
+    const hostname = window.location.hostname || "(vacío)";
+    const puerto = window.location.port || "(puerto por defecto o vacío)";
+
+    lista.innerHTML = `
+      <li><strong>URL completa (<code>href</code>):</strong> <code>${window.location.href}</code></li>
+      <li><strong>Servidor y puerto (<code>host</code>):</strong> <code>${host}</code></li>
+      <li><strong>Solo servidor (<code>hostname</code>):</strong> <code>${hostname}</code></li>
+      <li><strong>Solo puerto (<code>port</code>):</strong> <code>${puerto}</code></li>
+    `;
+  </script>
+
+</body>
+</html>

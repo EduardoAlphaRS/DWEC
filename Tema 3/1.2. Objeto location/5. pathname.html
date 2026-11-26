@@ -1,0 +1,47 @@
+pathname 	Cadena que contiene el camino al recurso, dentro de la URL.
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo location.pathname</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.6; max-width: 720px; margin: 2rem auto; }
+    code { background: #f4f4f4; padding: 0.2rem 0.4rem; border-radius: 4px; }
+    .caja { background: #f9fafb; border: 1px solid #e5e7eb; padding: 1rem; border-radius: 6px; }
+  </style>
+</head>
+<body>
+
+  <h1>Ruta del recurso con <code>location.pathname</code></h1>
+
+  <div class="caja" id="info-ruta"></div>
+
+  <p>
+    <strong>Prueba en clase:</strong> Añade una query o un hash al final de la URL
+    (por ejemplo <code>?curso=daw#seccion</code>) y recarga: verás que
+    <code>pathname</code> no incluye ni el <code>?</code> ni el <code>#</code>.
+  </p>
+
+  <script>
+    const contenedor = document.querySelector("#info-ruta");
+
+    // Ejemplo: en http://localhost:5500/daw/ejemplos/pathname.html?a=1#top
+    // location.pathname devuelve "/daw/ejemplos/pathname.html"
+    const pathname = window.location.pathname;
+
+    // Dividir la ruta en segmentos útiles (filtrando elementos vacíos)
+    const segmentos = pathname.split("/").filter(Boolean);
+    const nombreArchivo = segmentos.at(-1) || "(raíz /)";
+
+    contenedor.innerHTML = `
+      <p><strong>URL completa (<code>href</code>):</strong> <code>${window.location.href}</code></p>
+      <p><strong>Ruta (<code>pathname</code>):</strong> <code>${pathname}</code></p>
+      <p><strong>Último segmento / archivo:</strong> <code>${nombreArchivo}</code></p>
+      <p><strong>Segmentos de la ruta:</strong> <code>${JSON.stringify(segmentos)}</code></p>
+    `;
+  </script>
+
+</body>
+</html>
+

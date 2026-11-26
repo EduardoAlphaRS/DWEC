@@ -1,0 +1,41 @@
+assign() 	Carga un nuevo documento.
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo método location.assign() - DAW</title>
+</head>
+<body>
+
+  <h2>Navegación con location.assign()</h2>
+
+  <p>Protocolo actual: <strong id="protocoloActual"></strong></p>
+
+  <label for="selectDestino">Elige un destino:</label>
+  <select id="selectDestino">
+    <option value="https://developer.mozilla.org/es/">MDN Web Docs (Español)</option>
+    <option value="https://www.educa2.madrid.org/web/educamadrid">EducaMadrid</option>
+    <option value="https://www.w3.org/">W3C</option>
+  </select>
+
+  <button id="btnIr">Ir con assign()</button>
+
+  <script>
+    // Mostramos el protocolo de la página actual como referencia
+    document.getElementById("protocoloActual").textContent = window.location.protocol;
+
+    const selectDestino = document.getElementById("selectDestino");
+    const botonIr = document.getElementById("btnIr");
+
+    botonIr.addEventListener("click", () => {
+      const urlDestino = selectDestino.value;
+
+      // Carga el nuevo documento y guarda la página actual en el historial del navegador
+      // (el alumno podrá volver atrás con el botón "Atrás")
+      window.location.assign(urlDestino);
+    });
+  </script>
+
+</body>
+</html>

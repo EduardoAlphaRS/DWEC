@@ -1,0 +1,39 @@
+replace() 	Reemplaza el historial actual mientras carga la URL especificada en cadenaURL.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo método location.replace() - DAW</title>
+</head>
+<body>
+
+  <h2>Redirección con location.replace()</h2>
+
+  <p>Esta página será reemplazada en el historial al navegar.</p>
+
+  <label for="selectDestino">Elige un destino:</label>
+  <select id="selectDestino">
+    <option value="https://developer.mozilla.org/es/">MDN Web Docs (Español)</option>
+    <option value="https://www.educa2.madrid.org/web/educamadrid">EducaMadrid</option>
+    <option value="https://www.w3.org/">W3C</option>
+  </select>
+
+  <button id="btnReemplazar">Ir con replace()</button>
+
+  <script>
+    const selectDestino = document.getElementById("selectDestino");
+    const botonReemplazar = document.getElementById("btnReemplazar");
+
+    botonReemplazar.addEventListener("click", () => {
+      const cadenaURL = selectDestino.value;
+
+      // Carga cadenaURL y reemplaza la entrada actual en el historial del navegador
+      // (al pulsar "Atrás" en la página destino no volverá a esta página)
+      window.location.replace(cadenaURL);
+    });
+  </script>
+
+</body>
+</html>

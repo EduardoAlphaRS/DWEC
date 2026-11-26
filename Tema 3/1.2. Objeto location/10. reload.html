@@ -1,0 +1,33 @@
+reload() 	Vuelve a cargar la URL especificada en la propiedad href del objeto location.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo método location.reload() - DAW</title>
+</head>
+<body>
+
+  <h2>Recargar la página actual con location.reload()</h2>
+
+  <p>URL actual (<code>location.href</code>): <strong id="urlActual"></strong></p>
+  <p>Hora de carga de este documento: <strong id="horaCarga"></strong></p>
+
+  <button id="btnRecargar">Recargar página</button>
+
+  <script>
+    // Mostramos la URL completa y la hora exacta en que se cargó la página
+    document.getElementById("urlActual").textContent = window.location.href;
+    document.getElementById("horaCarga").textContent = new Date().toLocaleTimeString("es-ES");
+
+    const botonRecargar = document.getElementById("btnRecargar");
+
+    botonRecargar.addEventListener("click", () => {
+      // Vuelve a cargar el documento actual (equivalente a pulsar F5 o el botón recargar)
+      window.location.reload();
+    });
+  </script>
+
+</body>
+</html>

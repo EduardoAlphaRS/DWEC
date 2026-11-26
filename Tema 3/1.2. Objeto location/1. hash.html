@@ -1,0 +1,54 @@
+hash 	Cadena que contiene el nombre del enlace, dentro de la URL.
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo location.hash</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.5; }
+    .espacio { height: 500px; } /* Solo para notar el salto al ancla */
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#introduccion">Introducción</a> |
+    <a href="#practica">Práctica</a> |
+    <button id="btn-cambiar" type="button">Ir a #extra desde JS</button>
+  </nav>
+
+  <p id="estado">Hash actual: (ninguno)</p>
+
+  <div class="espacio"></div>
+  <h2 id="introduccion">Introducción</h2>
+
+  <div class="espacio"></div>
+  <h2 id="practica">Práctica</h2>
+
+  <div class="espacio"></div>
+  <h2 id="extra">Extra</h2>
+
+  <script>
+    const estado = document.querySelector("#estado");
+    const btnCambiar = document.querySelector("#btn-cambiar");
+
+    function mostrarHash() {
+      const hashActual = window.location.hash;
+      estado.textContent = hashActual
+        ? `Hash actual: ${hashActual} (sin #: "${hashActual.slice(1)}")`
+        : "Hash actual: (ninguno)";
+    }
+
+    // Cambiar el hash programáticamente
+    btnCambiar.addEventListener("click", () => {
+      window.location.hash = "#extra";
+    });
+
+    // Leer al cargar y escuchar cambios posteriores
+    mostrarHash();
+    window.addEventListener("hashchange", mostrarHash);
+  </script>
+
+</body>
+</html>

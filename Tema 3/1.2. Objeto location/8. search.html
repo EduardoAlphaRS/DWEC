@@ -1,0 +1,58 @@
+search 	Cadena que contiene la información pasada en una llamada a un script, dentro de la URL.
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo propiedad search - DAW</title>
+</head>
+<body>
+
+  <h2>Extractor de parámetros de consulta (URL.search)</h2>
+
+  <input type="text" id="inputUrl" value="https://ejemplo.com/buscar.php?modulo=DWEC&curso=2&orden=asc" size="55">
+  <button id="btnAnalizar">Analizar search</button>
+
+  <p id="resultadoSearch"></p>
+  <ul id="listaParametros"></ul>
+
+  <script>
+    const boton = document.getElementById("btnAnalizar");
+    const input = document.getElementById("inputUrl");
+    const salidaSearch = document.getElementById("resultadoSearch");
+    const lista = document.getElementById("listaParametros");
+
+    boton.addEventListener("click", () => {
+      lista.innerHTML = ""; // Limpiamos resultados anteriores
+
+      try {
+        const urlObjeto = new URL(input.value);
+
+        // Obtenemos la cadena query (incluye "?" si existen parámetros, o "" si no hay)
+        const cadenaSearch = urlObjeto.search;
+
+        if (cadenaSearch) {
+          salidaSearch.textContent = `Cadena search: "${cadenaSearch}"`;
+          salidaSearch.style.color = "green";
+
+          // Bonus práctico para DAW: URLSearchParams permite leer cada parámetro fácilmente
+          const parametros = new URLSearchParams(cadenaSearch);
+
+          for (const [clave, valor] of parametros.entries()) {
+            const li = document.createElement("li");
+            li.textContent = `${clave} = ${valor}`;
+            lista.appendChild(li);
+          }
+        } else {
+          salidaSearch.textContent = 'La URL no contiene parámetros de consulta (search está vacío: "").';
+          salidaSearch.style.color = "orange";
+        }
+      } catch (error) {
+        salidaSearch.textContent = "Error: Introduce una URL válida (ej. https://ejemplo.com/script.php?a=1)";
+        salidaSearch.style.color = "red";
+      }
+    });
+  </script>
+
+</body>
+</html>
