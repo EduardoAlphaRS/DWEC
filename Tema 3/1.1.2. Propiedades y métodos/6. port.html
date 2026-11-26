@@ -1,0 +1,46 @@
+port 	Cadena que contiene el número de puerto del servidor, dentro de la URL.
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo location.port</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.6; max-width: 720px; margin: 2rem auto; }
+    code { background: #f4f4f4; padding: 0.2rem 0.4rem; border-radius: 4px; }
+    .caja { background: #f9fafb; border: 1px solid #e5e7eb; padding: 1rem; border-radius: 6px; }
+  </style>
+</head>
+<body>
+
+  <h1>Puerto de la URL con <code>location.port</code></h1>
+
+  <div class="caja" id="info-puerto"></div>
+
+  <script>
+    const contenedor = document.querySelector("#info-puerto");
+
+    // location.port siempre devuelve un string (nunca un Number)
+    const portRaw = window.location.port;
+    const protocolo = window.location.protocol;
+
+    let explicacionPuerto;
+    if (portRaw) {
+      explicacionPuerto = `Puerto explícito: <code>${portRaw}</code>`;
+    } else if (protocolo === "http:") {
+      explicacionPuerto = `<code>""</code> (vacío: se usa el puerto por defecto <code>80</code> de HTTP)`;
+    } else if (protocolo === "https:") {
+      explicacionPuerto = `<code>""</code> (vacío: se usa el puerto por defecto <code>443</code> de HTTPS)`;
+    } else {
+      explicacionPuerto = `<code>""</code> (vacío: protocolo <code>${protocolo}</code> sin puerto de red)`;
+    }
+
+    contenedor.innerHTML = `
+      <p><strong>URL completa (<code>href</code>):</strong> <code>${window.location.href}</code></p>
+      <p><strong><code>location.port</code>:</strong> ${explicacionPuerto}</p>
+      <p><strong>Tipo de dato en JS:</strong> <code>${typeof portRaw}</code></p>
+    `;
+  </script>
+
+</body>
+</html>

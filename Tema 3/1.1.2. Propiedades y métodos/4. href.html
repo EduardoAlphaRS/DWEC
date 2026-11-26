@@ -1,0 +1,42 @@
+href 	Cadena que contiene la URL completa.
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo location.href</title>
+  <style>
+    body { font-family: sans-serif; line-height: 1.6; max-width: 720px; margin: 2rem auto; }
+    code { background: #f4f4f4; padding: 0.2rem 0.4rem; border-radius: 4px; }
+    button { padding: 0.4rem 0.8rem; cursor: pointer; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+
+  <h1>URL completa con <code>location.href</code></h1>
+  <p id="url-actual"></p>
+
+  <p>
+    Si añades algo al final de la URL (por ejemplo <code>?modulo=daw#ejemplo</code>) y recargas,
+    verás que <code>location.href</code> refleja la URL completa.
+  </p>
+
+  <!-- Botón de prueba para navegar cambiando location.href -->
+  <button id="btn-ir" type="button">Ir a esta misma URL con ?prueba=1#ancla</button>
+
+  <script>
+    const urlActual = document.querySelector("#url-actual");
+    const btnIr = document.querySelector("#btn-ir");
+
+    // 1. Leer la URL completa
+    urlActual.innerHTML = `URL actual: <code>${window.location.href}</code>`;
+
+    // 2. Modificar location.href provoca navegación
+    btnIr.addEventListener("click", () => {
+      const baseSinQueryNiHash = window.location.href.split(/[?#]/)[0];
+      window.location.href = `${baseSinQueryNiHash}?prueba=1#ancla`;
+    });
+  </script>
+
+</body>
+</html>
