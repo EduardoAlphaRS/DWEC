@@ -1,0 +1,116 @@
+platform	Cadena con la plataforma sobre la que se está ejecutando el programa cliente.
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio JavaScript: navigator.platform</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 40px;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h2 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .card {
+            background: #eef2f7;
+            border-left: 5px solid #007bff;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .raw-value {
+            font-family: monospace;
+            background: #fff;
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid #d1d5db;
+            color: #d63384;
+            display: inline-block;
+            margin-top: 5px;
+        }
+        .os-icon {
+            font-size: 1.5em;
+            margin-right: 8px;
+        }
+        .warning {
+            font-size: 0.85em;
+            color: #856404;
+            background: #fff3cd;
+            padding: 12px;
+            border-left: 4px solid #ffc107;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Detector de Plataforma (`navigator.platform`)</h2>
+        <p>Esta propiedad almacena una cadena de texto que identifica el sistema operativo o arquitectura principal del cliente.</p>
+
+        <div class="card">
+            <h4>Valor bruto devuelto:</h4>
+            <div class="raw-value" id="rawPlatform">Cargando...</div>
+        </div>
+
+        <div class="card" style="border-left-color: #28a745;">
+            <h4>Interpretación amigable:</h4>
+            <p id="friendlyPlatform"><span class="os-icon">💻</span> Analizando plataforma...</p>
+        </div>
+
+        <div class="warning">
+            <strong>Privacidad:</strong> Los navegadores actuales reducen la precisión de esta cadena (por ejemplo, mostrando "Win32" incluso en sistemas de 64 bits) para proteger tu anonimato en la web.
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            // 1. Obtenemos el valor de navigator.platform
+            const plataforma = navigator.platform;
+            
+            // Mostramos el valor en bruto
+            document.getElementById('rawPlatform').textContent = plataforma || "No disponible";
+
+            // 2. Interpretamos el resultado para el usuario
+            let mensaje = "Sistema Operativo Estándar";
+            let icono = "💻";
+
+            if (plataforma.includes("Win")) {
+                mensaje = "Microsoft Windows";
+                icono = "🪟";
+            } else if (plataforma.includes("Mac")) {
+                mensaje = "macOS / Apple Macintosh";
+                icono = "🍏";
+            } else if (plataforma.includes("Linux")) {
+                mensaje = "Linux / Sistema Unix";
+                icono = "🐧";
+            } else if (plataforma.includes("iPhone") || plataforma.includes("iPad") || plataforma.includes("iPod")) {
+                mensaje = "Dispositivo iOS (Apple Mobile)";
+                icono = "📱";
+            } else if (plataforma.includes("Android")) {
+                mensaje = "Android Mobile";
+                icono = "🤖";
+            }
+
+            // Inyectamos el resultado interpretado en la interfaz
+            document.getElementById('friendlyPlatform').innerHTML = `<span class="os-icon">${icono}</span> <strong>${mensaje}</strong> (Detectado a partir de: <em>${plataforma}</em>)`;
+        });
+    </script>
+
+</body>
+</html>

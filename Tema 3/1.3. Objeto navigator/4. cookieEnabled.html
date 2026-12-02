@@ -1,0 +1,143 @@
+cookieEnabled	Determina si las cookies están o no habilitadas en el navegador.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio JavaScript: navigator.cookieEnabled</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 40px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h2 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .status-box {
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .enabled {
+            background-color: #d1e7dd;
+            color: #0f5132;
+            border: 1px solid #badbcc;
+        }
+        .disabled {
+            background-color: #f8d7da;
+            color: #842029;
+            border: 1px solid #f5c2c7;
+        }
+        .actions {
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-right: 5px;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .output {
+            background: #f1f3f5;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            margin-top: 10px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Verificador de Cookies (`navigator.cookieEnabled`)</h2>
+        <p>Esta propiedad devuelve un valor booleano (<code>true</code> o <code>false</code>) indicando si las cookies están permitidas.</p>
+
+        <!-- Caja de Estado -->
+        <div id="statusBox" class="status-box">
+            Comprobando estado de las cookies...
+        </div>
+
+        <!-- Panel de Pruebas de Cookies -->
+        <div class="actions">
+            <h3>Laboratorio de Cookies (`document.cookie`)</h3>
+            <p>Pon a prueba la persistencia local creando una cookie de prueba:</p>
+            
+            <button onclick="crearCookie()">Crear Cookie ("usuario=Juan")</button>
+            <button onclick="leerCookie()">Leer Cookies</button>
+            <button onclick="borrarCookie()">Eliminar Cookie</button>
+
+            <div class="output" id="cookieOutput">Resultado de la acción aparecerá aquí...</div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Comprobar al cargar la página si las cookies están habilitadas
+        window.addEventListener('DOMContentLoaded', () => {
+            const statusBox = document.getElementById('statusBox');
+            
+            // navigator.cookieEnabled retorna true o false
+            if (navigator.cookieEnabled) {
+                statusBox.className = "status-box enabled";
+                statusBox.innerHTML = "✅ ¡Las cookies están HABILITADAS en tu navegador!";
+            } else {
+                statusBox.className = "status-box disabled";
+                statusBox.innerHTML = "❌ Las cookies están DESHABILITADAS o bloqueadas.";
+            }
+        });
+
+        // 2. Funciones para manipular document.cookie
+        function crearCookie() {
+            if (!navigator.cookieEnabled) {
+                alert("No se puede crear la cookie porque están deshabilitadas.");
+                return;
+            }
+            // Creamos una cookie que expira en 1 día
+            document.cookie = "usuario=Juan; max-age=86400; path=/";
+            document.getElementById('cookieOutput').textContent = "Cookie creada exitosamente: usuario=Juan";
+        }
+
+        function leerCookie() {
+            if (document.cookie) {
+                document.getElementById('cookieOutput').textContent = "Cookies actuales: " + document.cookie;
+            } else {
+                document.getElementById('cookieOutput').textContent = "No se encontraron cookies activas en este dominio.";
+            }
+        }
+
+        function borrarCookie() {
+            // Para borrarla, establecemos su fecha de expiración en el pasado
+            document.cookie = "usuario=; max-age=0; path=/";
+            document.getElementById('cookieOutput').textContent = "Cookie 'usuario' eliminada correctamente.";
+        }
+    </script>
+
+</body>
+</html>

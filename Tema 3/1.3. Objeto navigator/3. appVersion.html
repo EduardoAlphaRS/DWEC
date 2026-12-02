@@ -1,0 +1,146 @@
+appVersion	Cadena que contiene información sobre la versión del cliente.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio JavaScript: navigator.appVersion</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 40px;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h2 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .box {
+            background: #f8f9fa;
+            border: 1px solid #e1e4e8;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: monospace;
+            word-break: break-all;
+            margin: 15px 0;
+            color: #d63384;
+        }
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .detail-card {
+            background: #eef2f7;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #007bff;
+        }
+        .detail-card h4 {
+            margin: 0 0 8px 0;
+            color: #0056b3;
+            font-size: 0.95em;
+        }
+        .warning {
+            font-size: 0.85em;
+            color: #856404;
+            background: #fff3cd;
+            padding: 12px;
+            border-left: 4px solid #ffc107;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Inspeccionando `navigator.appVersion`</h2>
+        <p>Esta propiedad almacena la cadena que describe la versión del cliente y del sistema operativo subyacente.</p>
+
+        <p><strong>Valor en bruto obtenido:</strong></p>
+        <div class="box" id="rawVersion">Cargando...</div>
+
+        <button onclick="analizarVersion()">Analizar Cadena</button>
+
+        <div class="details-grid">
+            <div class="detail-card">
+                <h4>Sistema Operativo Detectado</h4>
+                <p id="osResult">Pendiente de análisis...</p>
+            </div>
+            <div class="detail-card">
+                <h4>Motor / Compatibilidad</h4>
+                <p id="engineResult">Pendiente de análisis...</p>
+            </div>
+        </div>
+
+        <div class="warning">
+            <strong>Nota de privacidad:</strong> Los navegadores actuales devuelven versiones normalizadas para proteger la privacidad del usuario, por lo que los números de versión detallados antiguos ya no suelen aparecer con exactitud.
+        </div>
+    </div>
+
+    <script>
+        // Mostrar el valor bruto al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            const rawString = navigator.appVersion;
+            document.getElementById('rawVersion').textContent = rawString;
+        });
+
+        // Función para analizar y extraer datos básicos de la cadena
+        function analizarVersion() {
+            const versionString = navigator.appVersion;
+            let sistemaOperativo = "Desconocido";
+            let motor = "Estándar moderno";
+
+            // Detección rudimentaria basada en subcadenas comunes dentro de appVersion/userAgent
+            if (versionString.includes("Win")) {
+                sistemaOperativo = "Microsoft Windows";
+            } else if (versionString.includes("Mac")) {
+                sistemaOperativo = "macOS / Apple";
+            } else if (versionString.includes("Linux")) {
+                sistemaOperativo = "Linux";
+            } else if (versionString.includes("Android")) {
+                sistemaOperativo = "Android";
+            } else if (versionString.includes("iPhone") || versionString.includes("iPad")) {
+                sistemaOperativo = "iOS";
+            }
+
+            if (versionString.includes("AppleWebKit")) {
+                motor = "Blink / WebKit (Chromium o Safari)";
+            } else if (versionString.includes("Gecko")) {
+                motor = "Gecko (Firefox)";
+            }
+
+            // Inyectamos los resultados en la interfaz
+            document.getElementById('osResult').textContent = sistemaOperativo;
+            document.getElementById('engineResult').textContent = motor;
+        }
+    </script>
+
+</body>
+</html>
