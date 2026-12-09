@@ -1,0 +1,55 @@
+forms[] 	Es un array que contiene todos los formularios del documento.
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo de document.forms</title>
+</head>
+<body>
+  <h1>Prueba de forms[] en JavaScript</h1>
+
+  <!-- Formulario 1 -->
+  <form id="formLogin" name="login">
+    <label for="usuario">Usuario:</label>
+    <input id="usuario" type="text" placeholder="Escribe tu usuario">
+    <button type="submit">Entrar</button>
+  </form>
+
+  <hr>
+
+  <!-- Formulario 2 -->
+  <form id="formBusqueda" name="busqueda">
+    <label for="consulta">Buscar:</label>
+    <input id="consulta" type="search" placeholder="¿Qué buscas?">
+    <button type="submit">Buscar</button>
+  </form>
+
+  <h2>Resultado en pantalla:</h2>
+  <pre id="resultado"></pre>
+
+  <script>
+    const salida = document.getElementById("resultado");
+    const formularios = document.forms;
+
+    // Evitamos que recarguen la página al enviar en esta prueba
+    Array.from(formularios).forEach((form) => {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+      });
+    });
+
+    let texto = `Cantidad de formularios en document.forms: ${formularios.length}\n\n`;
+
+    for (let i = 0; i < formularios.length; i++) {
+      const form = formularios[i];
+      texto += `Formulario [${i}]: id="${form.id}", name="${form.name}", campos=${form.elements.length}\n`;
+    }
+
+    // También puedes acceder directamente por id o name
+    texto += `\nAcceso directo por name ("login"): ${document.forms["login"].id}\n`;
+
+    salida.textContent = texto;
+  </script>
+</body>
+</html>

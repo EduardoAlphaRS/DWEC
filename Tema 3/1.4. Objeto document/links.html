@@ -1,0 +1,36 @@
+links[] 	Es un array que contiene todos los enlaces del documento.
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo de document.links</title>
+</head>
+<body>
+  <h1>Prueba de links[] en JavaScript</h1>
+
+  <!-- Enlaces con href (sí entran en document.links) -->
+  <a href="https://developer.mozilla.org" target="_blank">MDN Web Docs</a><br>
+  <a href="#seccion-final">Ir al final</a><br>
+
+  <!-- Etiqueta <a> sin href (no entra en document.links) -->
+  <a>Enlace sin destino (sin href)</a>
+
+  <h2 id="seccion-final">Sección final</h2>
+  <pre id="resultado"></pre>
+
+  <script>
+    const salida = document.getElementById("resultado");
+    const enlaces = document.links;
+
+    let texto = `Cantidad de enlaces en document.links: ${enlaces.length}\n\n`;
+
+    for (let i = 0; i < enlaces.length; i++) {
+      const link = enlaces[i];
+      texto += `Enlace [${i}]: texto="${link.textContent.trim()}", href="${link.href}"\n`;
+    }
+
+    salida.textContent = texto;
+  </script>
+</body>
+</html>
