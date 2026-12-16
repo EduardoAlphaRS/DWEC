@@ -1,0 +1,52 @@
+cookie 	Devuelve todos los nombres/valores de las cookies en el documento.
+
+Enunciado
+
+
+Crea una página HTML con un botón "Ver cookies" y un contenedor (<pre> o <div>). Al pulsar el botón, JavaScript debe leer document.cookie, separar cada nombre y valor, y mostrarlos en la página.
+Pista
+
+Crea primero un par de cookies de prueba en el documento (o usa las que ya existan).
+
+Usa .split("; ") y .split("=") para recorrer los pares nombre=valor.
+
+Escribe el resultado dentro del elemento HTML usando textContent.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ejercicio de Cookies</title>
+</head>
+<body>
+  <h1>Cookies del documento</h1>
+  <button id="btn-ver">Ver cookies</button>
+  <pre id="resultado"></pre>
+
+  <script>
+    // Creamos un par de cookies de ejemplo para probar
+    document.cookie = "usuario=ana; path=/";
+    document.cookie = "tema=oscuro; path=/";
+
+    function obtenerCookies() {
+      const cookies = {};
+      if (!document.cookie) return cookies;
+
+      const pares = document.cookie.split("; ");
+      for (const par of pares) {
+        const [nombre, valor] = par.split("=");
+        cookies[nombre] = valor;
+      }
+      return cookies;
+    }
+
+    document.getElementById("btn-ver").addEventListener("click", () => {
+      const lista = obtenerCookies();
+      document.getElementById("resultado").textContent =
+        JSON.stringify(lista, null, 2);
+    });
+  </script>
+</body>
+</html>
+

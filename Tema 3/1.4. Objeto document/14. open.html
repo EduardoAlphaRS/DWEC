@@ -1,0 +1,36 @@
+open() 	Abre el flujo de escritura para poder utilizar document.write() o document.writeln en el documento.
+
+
+Crea una página HTML con un botón "Abrir y escribir" y un contenido inicial. Al hacer clic en el botón, JavaScript debe abrir el flujo del documento con document.open(), escribir un nuevo texto con document.write() o document.writeln() y cerrar el flujo con document.close().
+Pista
+
+    Llama a document.open() dentro del evento click del botón.
+
+    Usa document.write(...) o document.writeln(...) para insertar el nuevo contenido.
+
+    Termina con document.close().
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ejercicio de document.open()</title>
+</head>
+<body>
+  <h1>Página original</h1>
+  <p>Haz clic para abrir el flujo de escritura y reemplazar este contenido.</p>
+  <button id="btn-abrir">Abrir y escribir</button>
+
+  <script>
+    const boton = document.getElementById("btn-abrir");
+
+    boton.addEventListener("click", () => {
+      document.open();
+      document.writeln("<h1>Flujo abierto con document.open()</h1>");
+      document.write("<p>Escrito con document.write() y document.writeln().</p>");
+      document.close();
+    });
+  </script>
+</body>
+</html>

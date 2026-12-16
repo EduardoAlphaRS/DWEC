@@ -1,0 +1,35 @@
+domain 	Cadena que contiene el nombre de dominio del servidor que cargó el documento.
+
+
+Enunciado
+
+Crea una página HTML con un botón "Mostrar dominio" y un párrafo (<p>). Al hacer clic en el botón, JavaScript debe leer el dominio del documento y mostrarlo en el párrafo.
+Pista
+
+Usa document.domain (o window.location.hostname si quieres comparar) para obtener el nombre de dominio.
+
+Asigna el texto al párrafo usando .textContent.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ejercicio de Dominio</title>
+</head>
+<body>
+  <h1>Dominio del documento</h1>
+  <button id="btn-dominio">Mostrar dominio</button>
+  <p id="salida"></p>
+
+  <script>
+    const boton = document.getElementById("btn-dominio");
+    const salida = document.getElementById("salida");
+
+    boton.addEventListener("click", () => {
+      const dominio = document.domain || "(vacío en archivo local)";
+      salida.textContent = `Dominio actual: ${dominio}`;
+    });
+  </script>
+</body>
+</html>

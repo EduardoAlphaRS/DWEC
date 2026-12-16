@@ -1,0 +1,38 @@
+writeln() 	Lo mismo que write() pero añade un salto de línea al final de cada instrucción.
+
+
+Crea una página HTML con un botón "Escribir líneas" y un contenido inicial. Al hacer clic en el botón, JavaScript debe usar document.writeln() para escribir dos líneas de texto dentro de un bloque <pre> y cerrar el flujo con document.close().
+Pista
+
+    Usa document.writeln(...) en lugar de document.write(...) para cada línea.
+
+    Envuelve el contenido en <pre> para que el navegador respete los saltos de línea tal como se escriben en el código fuente.
+
+    Termina con document.close().
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ejercicio de document.writeln()</title>
+</head>
+<body>
+  <h1>Página inicial</h1>
+  <p>Haz clic para escribir líneas con document.writeln().</p>
+  <button id="btn-writeln">Escribir líneas</button>
+
+  <script>
+    const boton = document.getElementById("btn-writeln");
+
+    boton.addEventListener("click", () => {
+      document.open();
+      document.writeln("<pre>");
+      document.writeln("Primera línea con writeln()");
+      document.writeln("Segunda línea con writeln()");
+      document.writeln("</pre>");
+      document.close();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+close() 	Cierra el flujo abierto previamente con document.open().
+
+
+Crea una página HTML con un botón "Escribir y cerrar flujo" y un texto inicial. Al hacer clic en el botón, JavaScript debe:
+
+    Abrir el documento con document.open().
+
+    Escribir un nuevo mensaje con document.write(...).
+
+    Finalizar el flujo con document.close().
+
+Pista
+
+    Llama a document.open() antes de usar document.write().
+
+    Al terminar de escribir el contenido, llama a document.close() para indicar al navegador que el flujo de escritura ha terminado.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ejercicio de document.close()</title>
+</head>
+<body>
+  <h1>Contenido original</h1>
+  <p>Pulsa el botón para reemplazar el documento y cerrar el flujo.</p>
+  <button id="btn-cerrar">Escribir y cerrar flujo</button>
+
+  <script>
+    const boton = document.getElementById("btn-cerrar");
+
+    boton.addEventListener("click", () => {
+      document.open();
+      document.write("<h1>Documento actualizado</h1>");
+      document.write("<p>El flujo se abrió con open() y se cerró con close().</p>");
+      document.close();
+    });
+  </script>
+</body>
+</html>

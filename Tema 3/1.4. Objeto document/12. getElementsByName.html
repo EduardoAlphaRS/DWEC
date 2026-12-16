@@ -1,0 +1,51 @@
+getElementsByName() 	Para acceder a los elementos identificados por el atributo name escrito entre paréntesis.
+
+
+Crea una página HTML con varios campos o casillas que compartan el mismo atributo name="color" (por ejemplo, tres casillas de verificación o radios) y un botón "Ver seleccionados". Al pulsar el botón, JavaScript debe recorrer los elementos devueltos por document.getElementsByName("color") y mostrar en un párrafo (<p>) los que estén marcados.
+Pista
+
+    Usa document.getElementsByName("color") para obtener la colección de elementos.
+
+    Recorre la colección con un bucle for o for...of y revisa la propiedad .checked.
+
+    Muestra los valores marcados en el <p> usando .textContent.
+
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ejercicio de getElementsByName()</title>
+</head>
+<body>
+  <h1>Colores favoritos</h1>
+
+  <label><input type="checkbox" name="color" value="Rojo" /> Rojo</label><br />
+  <label><input type="checkbox" name="color" value="Verde" /> Verde</label><br />
+  <label><input type="checkbox" name="color" value="Azul" /> Azul</label><br /><br />
+
+  <button id="btn-ver">Ver seleccionados</button>
+  <p id="salida"></p>
+
+  <script>
+    const boton = document.getElementById("btn-ver");
+    const salida = document.getElementById("salida");
+
+    boton.addEventListener("click", () => {
+      const elementos = document.getElementsByName("color");
+      const seleccionados = [];
+
+      for (const item of elementos) {
+        if (item.checked) {
+          seleccionados.push(item.value);
+        }
+      }
+
+      salida.textContent = seleccionados.length
+        ? `Seleccionados: ${seleccionados.join(", ")}`
+        : "No has marcado ningún color.";
+    });
+  </script>
+</body>
+</html>
