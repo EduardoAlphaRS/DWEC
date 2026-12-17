@@ -1,0 +1,35 @@
+fromCharCode() Convierte valores Unicode a caracteres.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio con String.fromCharCode()</title>
+</head>
+<body>
+
+  <h2>Convertir Unicode a carácter con fromCharCode()</h2>
+
+  <label for="codigo">Escribe un código Unicode (por ejemplo, 65):</label>
+  <input type="number" id="codigo" value="65">
+  <br><br>
+
+  <button onclick="mostrarCaracter()">Convertir a carácter</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function mostrarCaracter() {
+      const numero = Number(document.getElementById("codigo").value);
+
+      // Convertimos el código Unicode en su carácter correspondiente
+      const caracter = String.fromCharCode(numero);
+
+      document.getElementById("resultado").textContent =
+        `El código Unicode ${numero} corresponde al carácter: "${caracter}"`;
+    }
+  </script>
+
+</body>
+</html>

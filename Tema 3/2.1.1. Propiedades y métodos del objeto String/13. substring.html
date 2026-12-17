@@ -1,0 +1,47 @@
+substring() 	Extrae los caracteres de una cadena entre dos índices especificados.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio con substring()</title>
+</head>
+<body>
+
+  <h2>Extraer caracteres con substring()</h2>
+
+  <label for="texto">Escribe una palabra o frase:</label>
+  <input type="text" id="texto" value="JavaScript">
+  <br><br>
+
+  <label for="inicio">Índice inicial (ej: 4):</label>
+  <input type="number" id="inicio" value="4" min="0">
+  <br><br>
+
+  <label for="fin">Índice final opcional (ej: 10; vacío = hasta el final):</label>
+  <input type="number" id="fin" value="10" min="0">
+  <br><br>
+
+  <button onclick="extraerConSubstring()">Extraer con substring()</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function extraerConSubstring() {
+      const texto = document.getElementById("texto").value;
+      const inicio = Number(document.getElementById("inicio").value);
+      const finValor = document.getElementById("fin").value;
+
+      // Si no se indica índice final, extrae desde "inicio" hasta el final de la cadena
+      const fragmento = finValor === ""
+        ? texto.substring(inicio)
+        : texto.substring(inicio, Number(finValor));
+
+      document.getElementById("resultado").textContent =
+        `Resultado de substring(): "${fragmento}"`;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+indexOf() 	Devuelve la posición de la primera ocurrencia del carácter buscado en la cadena.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio con indexOf()</title>
+</head>
+<body>
+
+  <h2>Buscar primera posición con indexOf()</h2>
+
+  <label for="texto">Escribe una palabra o frase:</label>
+  <input type="text" id="texto" value="programacion">
+  <br><br>
+
+  <label for="buscado">Carácter o texto a buscar:</label>
+  <input type="text" id="buscado" value="a" maxlength="10">
+  <br><br>
+
+  <button onclick="buscarPosicion()">Buscar con indexOf()</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function buscarPosicion() {
+      const texto = document.getElementById("texto").value;
+      const buscado = document.getElementById("buscado").value;
+
+      // Buscamos la primera posición de "buscado" en "texto"
+      const posicion = texto.indexOf(buscado);
+
+      const resultado = document.getElementById("resultado");
+
+      if (posicion === -1) {
+        resultado.textContent = `"${buscado}" no aparece en "${texto}" (devuelve -1).`;
+      } else {
+        resultado.textContent = `La primera aparición de "${buscado}" en "${texto}" está en la posición ${posicion}.`;
+      }
+    }
+  </script>
+
+</body>
+</html>

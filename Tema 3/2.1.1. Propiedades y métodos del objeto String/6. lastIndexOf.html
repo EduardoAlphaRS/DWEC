@@ -1,0 +1,45 @@
+lastIndexOf() 	Devuelve la posición de la última ocurrencia del carácter buscado en la cadena.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio con lastIndexOf()</title>
+</head>
+<body>
+
+  <h2>Buscar última posición con lastIndexOf()</h2>
+
+  <label for="texto">Escribe una palabra o frase:</label>
+  <input type="text" id="texto" value="programacion">
+  <br><br>
+
+  <label for="buscado">Carácter o texto a buscar:</label>
+  <input type="text" id="buscado" value="a" maxlength="10">
+  <br><br>
+
+  <button onclick="buscarUltimaPosicion()">Buscar con lastIndexOf()</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function buscarUltimaPosicion() {
+      const texto = document.getElementById("texto").value;
+      const buscado = document.getElementById("buscado").value;
+
+      // Buscamos la última posición de "buscado" en "texto"
+      const posicion = texto.lastIndexOf(buscado);
+
+      const resultado = document.getElementById("resultado");
+
+      if (posicion === -1) {
+        resultado.textContent = `"${buscado}" no aparece en "${texto}" (devuelve -1).`;
+      } else {
+        resultado.textContent = `La última aparición de "${buscado}" en "${texto}" está en la posición ${posicion}.`;
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+match() 	Busca una coincidencia entre una expresión regular y una cadena y devuelve las coincidencias o null si no ha encontrado nada.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio con match()</title>
+</head>
+<body>
+
+  <h2>Buscar coincidencias con match()</h2>
+
+  <label for="texto">Escribe una palabra o frase:</label>
+  <input type="text" id="texto" value="Tengo 2 gatos y 3 perros">
+  <br><br>
+
+  <label for="patron">Patrón (sin barras, ej: \d+ o a):</label>
+  <input type="text" id="patron" value="\d+">
+  <br><br>
+
+  <label for="flags">Modificadores (ej: g para todas, i para ignorar mayúsculas):</label>
+  <input type="text" id="flags" value="g">
+  <br><br>
+
+  <button onclick="buscarCoincidencias()">Buscar con match()</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function buscarCoincidencias() {
+      const texto = document.getElementById("texto").value;
+      const patron = document.getElementById("patron").value;
+      const flags = document.getElementById("flags").value;
+
+      const resultado = document.getElementById("resultado");
+
+      try {
+        // Creamos la expresión regular dinámicamente
+        const regex = new RegExp(patron, flags);
+        const coincidencias = texto.match(regex);
+
+        if (coincidencias === null) {
+          resultado.textContent = "No se encontraron coincidencias (devuelve null).";
+        } else {
+          resultado.textContent = `Coincidencias (${coincidencias.length}): ${coincidencias.join(", ")}`;
+        }
+      } catch (error) {
+        resultado.textContent = "La expresión regular no es válida.";
+      }
+    }
+  </script>
+
+</body>
+</html>
