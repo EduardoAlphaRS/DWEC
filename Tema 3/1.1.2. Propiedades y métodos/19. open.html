@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio simple: window.open</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+            background-color: #0275d8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #025aa5;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Uso de window.open</h1>
+    <p>Haz clic en el botón para abrir una página web en una nueva pestaña:</p>
+
+    <button onclick="abrirNuevaVentana()">Abrir Google</button>
+
+    <script>
+        function abrirNuevaVentana() {
+            // window.open abre una URL en una nueva pestaña o ventana
+            // El primer parámetro es la URL, y el segundo ('_blank') indica que se abra en otra pestaña
+            window.open("https://www.google.com", "_blank");
+        }
+    </script>
+
+</body>
+</html>

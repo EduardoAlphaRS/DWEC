@@ -1,0 +1,57 @@
+title 	Devuelve o ajusta el título del documento.
+
+Crea una página HTML con:
+
+    Un botón "Ver título" que muestre el título actual de document.title en un párrafo (<p>).
+
+    Un campo de texto (<input>) y un botón "Cambiar título" que actualicen document.title con lo que escribas y muestren el nuevo título.
+
+Pista
+
+    Usa document.title para leer el título actual.
+
+    Asigna un nuevo texto a document.title = ... para cambiarlo al instante.
+
+    Actualiza el <p> usando .textContent.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Título inicial</title>
+</head>
+<body>
+  <h1>Título del documento</h1>
+
+  <button id="btn-ver">Ver título</button>
+
+  <div style="margin-top: 12px;">
+    <input type="text" id="input-titulo" placeholder="Escribe un nuevo título" />
+    <button id="btn-cambiar">Cambiar título</button>
+  </div>
+
+  <p id="salida"></p>
+
+  <script>
+    const btnVer = document.getElementById("btn-ver");
+    const btnCambiar = document.getElementById("btn-cambiar");
+    const inputTitulo = document.getElementById("input-titulo");
+    const salida = document.getElementById("salida");
+
+    btnVer.addEventListener("click", () => {
+      salida.textContent = `Título actual: ${document.title}`;
+    });
+
+    btnCambiar.addEventListener("click", () => {
+      const nuevoTitulo = inputTitulo.value.trim();
+      if (!nuevoTitulo) return;
+
+      document.title = nuevoTitulo;
+      salida.textContent = `Nuevo título aplicado: ${document.title}`;
+      inputTitulo.value = "";
+    });
+  </script>
+</body>
+</html>
+

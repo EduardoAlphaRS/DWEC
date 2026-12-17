@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <title>Evento y Objeto en JavaScript</title>
+
+  <script>
+    // 1. Definición del objeto
+    const mascota = {
+      nombre: "Toby",
+      especie: "Perro",
+      energia: 100,
+
+      jugar: function () 
+      {
+        if (this.energia >= 20) 
+        {
+          this.energia -= 20;
+
+          return `${this.nombre} (${this.especie}) ha jugado. Energía restante: ${this.energia}%.`;
+        } 
+        else 
+        {
+          return `${this.nombre} está muy cansado para seguir jugando (Energía: ${this.energia}%).`;
+        }
+      }
+    };
+
+    // 2. Selección de elementos del DOM
+    const boton = document.getElementById("btnJugar");
+    const parrafo = document.getElementById("mensaje");
+
+    // 3. Asignación del evento 'click'
+    boton.addEventListener("click", function () {
+      parrafo.textContent = mascota.jugar();
+    });
+  </script>
+
+</head>
+
+<body>
+
+  <button id="btnJugar">Jugar con la mascota</button>
+
+  <p id="mensaje">Pulsa el botón para empezar a jugar.</p>
+
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+anchors[] 	Es un array que contiene todos los hiperenlaces del documento.
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo de document.anchors</title>
+</head>
+<body>
+  <h1>Prueba de anchors[] en JavaScript</h1>
+
+  <!-- Enlace con atributo name (aparece en document.anchors) -->
+  <a name="inicio"></a>
+  <p>Sección inicial de la página.</p>
+
+  <!-- Enlaces normales con href (aparecen en document.links, no en document.anchors) -->
+  <a href="https://example.com" target="_blank">Ir a Example</a><br>
+  <a href="#inicio">Volver arriba</a>
+
+  <h2>Resultado en pantalla:</h2>
+  <pre id="resultado"></pre>
+
+  <script>
+    const salida = document.getElementById("resultado");
+
+    // 1. Colección histórica document.anchors
+    const anchors = document.anchors;
+    // 2. Colección actual de enlaces con href
+    const links = document.links;
+
+    let texto = "";
+    texto += `Cantidad en document.anchors: ${anchors.length}\n`;
+    for (let i = 0; i < anchors.length; i++) {
+      texto += `  - Anchor [${i}] name="${anchors[i].name}"\n`;
+    }
+
+    texto += `\nCantidad en document.links: ${links.length}\n`;
+    for (let i = 0; i < links.length; i++) {
+      texto += `  - Link [${i}] href="${links[i].href}"\n`;
+    }
+
+    salida.textContent = texto;
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio simple: setInterval</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            transition: background-color 0.5s ease;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Uso de setInterval</h1>
+    <p>Este fondo cambia de color automáticamente cada 2 segundos:</p>
+
+    <button onclick="detenerCambio()">Detener cambio</button>
+
+    <script>
+        // Array con colores de ejemplo
+        const colores = ["#ffcccc", "#ccffcc", "#ccccff", "#ffffcc", "#ffccff"];
+        let indice = 0;
+
+        // setInterval ejecuta esta función repetidamente cada 2000 milisegundos (2 segundos)
+        let idIntervalo = setInterval(() => {
+            // Cambia el color de fondo de la página
+            document.body.style.backgroundColor = colores[indice];
+            
+            // Avanza al siguiente color (vuelve al inicio si llega al final)
+            indice = (indice + 1) % colores.length;
+        }, 2000);
+
+        function detenerCambio() {
+            // clearInterval detiene el intervalo usando su identificador
+            clearInterval(idIntervalo);
+            alert("¡Se ha detenido el setInterval!");
+        }
+    </script>
+
+</body>
+</html>

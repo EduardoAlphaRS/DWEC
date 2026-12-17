@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio simple: window.focus</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Uso de window.focus</h1>
+    <p>Haz clic en el botón para abrir una ventana y traerla al frente usando focus:</p>
+
+    <button onclick="probarFocus()">Abrir y Enfocar Ventana</button>
+
+    <script>
+        function probarFocus() {
+            // Abrimos una ventana secundaria
+            const nuevaVentana = window.open('', '_blank', 'width=400,height=300');
+            
+            // Le escribimos un contenido básico
+            nuevaVentana.document.write(`
+                <body style="font-family: Arial; text-align: center; margin-top: 40px; background: #eef9ff;">
+                    <h2>Ventana Secundaria</h2>
+                    <p>Esta ventana ha sido enfocada mediante código.</p>
+                </body>
+            `);
+            nuevaVentana.document.close();
+
+            // window.focus() le indica al navegador que ponga esta ventana en primer plano
+            nuevaVentana.focus();
+        }
+    </script>
+
+</body>
+</html>

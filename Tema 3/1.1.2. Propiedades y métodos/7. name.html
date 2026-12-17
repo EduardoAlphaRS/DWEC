@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio simple: window.name</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Uso de window.name</h1>
+    <p>Escribe un nombre para identificar esta ventana y guárdalo:</p>
+
+    <input type="text" id="nombreInput" placeholder="Ej: PanelDeControl">
+    <br>
+    <button onclick="guardarNombre()">Guardar Nombre</button>
+    <button onclick="consultarNombre()">Ver Nombre de la Ventana</button>
+
+    <script>
+        function guardarNombre() {
+            const valor = document.getElementById("nombreInput").value;
+            
+            // window.name ajusta el nombre de la ventana actual
+            window.name = valor;
+            
+            alert("¡Nombre asignado con éxito: " + window.name + "!");
+        }
+
+        function consultarNombre() {
+            // window.name devuelve el nombre actual de la ventana
+            if (window.name === "") {
+                alert("Esta ventana todavía no tiene ningún nombre asignado.");
+            } else {
+                alert("El nombre actual de esta ventana es: " + window.name);
+            }
+        }
+    </script>
+
+</body>
+</html>

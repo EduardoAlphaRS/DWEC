@@ -1,0 +1,51 @@
+images[] 	Es un array que contiene todas las imágenes del documento.
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo de document.images</title>
+</head>
+<body>
+  <h1>Prueba de images[] en JavaScript</h1>
+
+  <!-- Usamos SVG en línea como data URI para que funcione sin depender de internet -->
+  <img
+    id="imgSol"
+    name="sol"
+    src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><circle cx='40' cy='40' r='30' fill='gold'/></svg>"
+    alt="Círculo amarillo"
+    width="80"
+    height="80"
+  >
+
+  <img
+    id="imgCuadro"
+    name="cuadro"
+    src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect x='15' y='15' width='50' height='50' fill='dodgerblue'/></svg>"
+    alt="Cuadrado azul"
+    width="80"
+    height="80"
+  >
+
+  <h2>Resultado en pantalla:</h2>
+  <pre id="resultado"></pre>
+
+  <script>
+    const salida = document.getElementById("resultado");
+    const imagenes = document.images;
+
+    let texto = `Cantidad de imágenes en document.images: ${imagenes.length}\n\n`;
+
+    for (let i = 0; i < imagenes.length; i++) {
+      const img = imagenes[i];
+      texto += `Imagen [${i}]: id="${img.id}", alt="${img.alt}", completa=${img.complete}\n`;
+    }
+
+    // Acceso directo por nombre o id
+    texto += `\nTexto alternativo de "sol": ${document.images["sol"].alt}\n`;
+
+    salida.textContent = texto;
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+protocol 	Cadena que contiene el protocolo utilizado (incluyendo los dos puntos), dentro de la URL.
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejemplo propiedad protocol - DAW</title>
+</head>
+<body>
+
+  <h2>Comprobador de protocolo (URL.protocol)</h2>
+  
+  <input type="text" id="inputUrl" value="https://www.educa2.madrid.org/web/educamadrid" size="45">
+  <button id="btnComprobar">Comprobar protocolo</button>
+  
+  <p id="resultado"></p>
+
+  <script>
+    const boton = document.getElementById("btnComprobar");
+    const input = document.getElementById("inputUrl");
+    const salida = document.getElementById("resultado");
+
+    boton.addEventListener("click", () => {
+      try {
+        // Creamos el objeto URL a partir del texto del input
+        const urlObjeto = new URL(input.value);
+        
+        // Obtenemos el protocolo (incluye los dos puntos ":")
+        const protocolo = urlObjeto.protocol;
+
+        if (protocolo === "https:") {
+          salida.textContent = `Protocolo detectado: "${protocolo}" -> Conexión segura.`;
+          salida.style.color = "green";
+        } else {
+          salida.textContent = `Protocolo detectado: "${protocolo}" -> No es HTTPS.`;
+          salida.style.color = "orange";
+        }
+      } catch (error) {
+        // Si el alumno escribe una URL mal formada (sin protocolo), salta el catch
+        salida.textContent = "Error: Introduce una URL válida (ej. http://... o https://...)";
+        salida.style.color = "red";
+      }
+    });
+  </script>
+
+</body>
+</html>

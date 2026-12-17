@@ -1,0 +1,32 @@
+URL 	Devuelve la URL completa del documento.
+
+
+Crea una página HTML con un botón "Ver URL" y un párrafo (<p>). Al hacer clic en el botón, JavaScript debe leer document.URL y mostrar la dirección completa en el párrafo.
+Pista
+
+    Lee document.URL dentro del evento click del botón.
+
+    Muestra el valor en el <p> usando .textContent.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ejercicio de document.URL</title>
+</head>
+<body>
+  <h1>URL completa del documento</h1>
+  <button id="btn-url">Ver URL</button>
+  <p id="salida"></p>
+
+  <script>
+    const boton = document.getElementById("btn-url");
+    const salida = document.getElementById("salida");
+
+    boton.addEventListener("click", () => {
+      salida.textContent = `URL completa: ${document.URL}`;
+    });
+  </script>
+</body>
+</html>

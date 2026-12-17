@@ -1,0 +1,37 @@
+write() 	Para poder escribir expresiones HTML o código de JavaScript dentro de un documento.
+
+
+Crea una página HTML con un botón "Escribir saludo" y un texto inicial. Al hacer clic en el botón, JavaScript debe usar document.write() para escribir un título y un párrafo generados desde código JavaScript.
+Pista
+
+    Escucha el evento click del botón.
+
+    Llama a document.write(...) pasando una cadena con etiquetas HTML o un mensaje dinámico.
+
+    Si lo ejecutas tras cargar la página, reemplazará el contenido actual del documento.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ejercicio de document.write()</title>
+</head>
+<body>
+  <h1>Página inicial</h1>
+  <p>Haz clic en el botón para escribir nuevo contenido con document.write().</p>
+  <button id="btn-escribir">Escribir saludo</button>
+
+  <script>
+    const boton = document.getElementById("btn-escribir");
+
+    boton.addEventListener("click", () => {
+      const saludo = "¡Hola desde JavaScript!";
+      document.write("<h2>Contenido escrito con document.write()</h2>");
+      document.write(`<p>Mensaje: ${saludo}</p>`);
+      document.close();
+    });
+  </script>
+</body>
+</html>
+

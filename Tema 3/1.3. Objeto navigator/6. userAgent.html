@@ -1,0 +1,152 @@
+userAgent	Cadena que contiene la cabecera completa del agente enviada en una petición HTTP. Contiene la información de las propiedades appCodeName y appVersion.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio JavaScript: navigator.userAgent</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 40px;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h2 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .box {
+            background: #1e1e1e;
+            color: #9cdcfe;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: monospace;
+            word-break: break-all;
+            margin: 15px 0;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .detail-card {
+            background: #eef2f7;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #007bff;
+        }
+        .detail-card h4 {
+            margin: 0 0 8px 0;
+            color: #0056b3;
+            font-size: 0.95em;
+        }
+        .warning {
+            font-size: 0.85em;
+            color: #856404;
+            background: #fff3cd;
+            padding: 12px;
+            border-left: 4px solid #ffc107;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Inspeccionando `navigator.userAgent`</h2>
+        <p>Esta propiedad contiene la cadena completa de identificación del cliente que se envía al servidor web en cada petición HTTP.</p>
+
+        <p><strong>Cadena User-Agent completa:</strong></p>
+        <div class="box" id="rawUserAgent">Cargando...</div>
+
+        <button onclick="analizarUserAgent()">Analizar Cadena</button>
+
+        <div class="details-grid">
+            <div class="detail-card">
+                <h4>Navegador Detectado</h4>
+                <p id="browserResult">Haz clic en analizar...</p>
+            </div>
+            <div class="detail-card" style="border-left-color: #28a745;">
+                <h4>Sistema Operativo</h4>
+                <p id="osResult">Haz clic en analizar...</p>
+            </div>
+        </div>
+
+        <div class="warning">
+            <strong>Privacidad:</strong> Muchos navegadores modernos minimizan o congelan partes del <code>userAgent</code> para evitar el rastreo avanzado de los usuarios en la web (conocido como <em>user-agent reduction</em>).
+        </div>
+    </div>
+
+    <script>
+        // Mostrar la cadena completa al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            const ua = navigator.userAgent;
+            document.getElementById('rawUserAgent').textContent = ua;
+        });
+
+        // Función para analizar y extraer datos de la cadena User-Agent
+        function analizarUserAgent() {
+            const ua = navigator.userAgent;
+            let navegador = "Desconocido";
+            let sistemaOp = "Desconocido";
+
+            // Detección simple del navegador basada en subcadenas comunes
+            if (ua.includes("Firefox")) {
+                navegador = "Mozilla Firefox";
+            } else if (ua.includes("Edg/")) {
+                navegador = "Microsoft Edge";
+            } else if (ua.includes("Chrome") && !ua.includes("Edg")) {
+                navegador = "Google Chrome / Chromium";
+            } else if (ua.includes("Safari") && !ua.includes("Chrome")) {
+                navegador = "Apple Safari";
+            }
+
+            // Detección simple del sistema operativo
+            if (ua.includes("Win")) {
+                sistemaOp = "Windows";
+            } else if (ua.includes("Mac")) {
+                sistemaOp = "macOS";
+            } else if (ua.includes("Linux") && !ua.includes("Android")) {
+                sistemaOp = "Linux";
+            } else if (ua.includes("Android")) {
+                sistemaOp = "Android";
+            } else if (ua.includes("like Mac")) {
+                sistemaOp = "iOS (iPhone / iPad)";
+            }
+
+            // Inyectar resultados en la interfaz
+            document.getElementById('browserResult').textContent = navegador;
+            document.getElementById('osResult').textContent = sistemaOp;
+        }
+    </script>
+
+</body>
+</html>

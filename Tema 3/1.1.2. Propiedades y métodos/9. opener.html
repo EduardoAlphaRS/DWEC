@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio window.opener en archivo único</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+        #mensaje { color: #0066cc; font-weight: bold; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+    <h1>Ventana Principal (Opener)</h1>
+    <p id="mensaje">Esperando a que la ventana secundaria interactúe...</p>
+    
+    <button onclick="abrirHijo()">Abrir Ventana Secundaria</button>
+
+    <script>
+        function abrirHijo() {
+            // Creamos el contenido HTML del hijo directamente en una variable
+            const contenidoHijo = `
+                <!DOCTYPE html>
+                <html lang="es">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Ventana Secundaria</title>
+                    <style>
+                        body { font-family: Arial; text-align: center; margin-top: 40px; background: #fff8f8; }
+                        button { padding: 10px 15px; font-size: 14px; cursor: pointer; background: #d9534f; color: white; border: none; border-radius: 4px; }
+                    </style>
+                </head>
+                <body>
+                    <h2>Ventana Secundaria</h2>
+                    <p>Haz clic para modificar la ventana principal:</p>
+                    <button onclick="modificarPadre()">Modificar Ventana Principal</button>
+                    <script>
+                        function modificarPadre() {
+                            if (window.opener && !window.opener.closed) {
+                                window.opener.document.getElementById("mensaje").textContent = "¡Éxito! Texto cambiado usando window.opener";
+                            } else {
+                                alert("No se encuentra el opener.");
+                            }
+                        }
+                    <\/script>
+                </body>
+                </html>
+            `;
+
+            // Abrimos una ventana nueva en blanco y escribimos el contenido
+            const ventanaHija = window.open('', 'ventanaSecundaria', 'width=450,height=300');
+            ventanaHija.document.write(contenidoHijo);
+            ventanaHija.document.close();
+        }
+    </script>
+
+</body>
+</html>

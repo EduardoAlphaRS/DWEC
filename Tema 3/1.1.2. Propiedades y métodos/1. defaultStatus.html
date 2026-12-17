@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio simple: defaultStatus con alert</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Simulador de defaultStatus</h1>
+    <p>Haz clic en los botones para probar el funcionamiento con <code>alert()</code>:</p>
+
+    <button onclick="verEstado()">Ver estado actual</button>
+
+    <button onclick="cambiarEstado()">Cambiar estado por defecto</button>
+
+    
+    <script>
+        // Objeto que simula la ventana utilizando getters y setters
+        const miVentana = {
+            _mensaje: "Listo",
+
+            get defaultStatus() {
+                return this._mensaje;
+            },
+
+            set defaultStatus(nuevoValor) {
+                this._mensaje = nuevoValor;
+                // El setter dispara la alerta automáticamente al cambiar el valor
+                alert("Barra de estado actualizada: " + this._mensaje);
+            }
+        };
+
+        // Función para el primer botón
+        function verEstado() {
+            alert("Estado por defecto actual: " + miVentana.defaultStatus);
+        }
+
+        // Función para el segundo botón
+        function cambiarEstado() {
+            // Al asignar un nuevo valor, se ejecuta el setter y salta el alert
+            miVentana.defaultStatus = "Cargando nuevos datos...";
+        }
+    </script>
+
+</body>
+</html>

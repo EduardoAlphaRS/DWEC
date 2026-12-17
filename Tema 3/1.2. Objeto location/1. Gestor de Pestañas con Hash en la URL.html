@@ -1,0 +1,134 @@
+hash Cadena que contiene el nombre del enlace, dentro de la URL.
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio JavaScript: Manejo de Hash en URL</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f4f9;
+        }
+        .nav-tabs {
+            display: flex;
+            list-style: none;
+            padding: 0;
+            margin-bottom: 0;
+            border-bottom: 2px solid #ccc;
+        }
+        .nav-tabs li {
+            margin-right: 10px;
+        }
+        .nav-tabs a {
+            display: block;
+            padding: 10px 20px;
+            text-decoration: none;
+            background-color: #e0e0e0;
+            color: #333;
+            border-radius: 5px 5px 0 0;
+            font-weight: bold;
+        }
+        .nav-tabs a.active {
+            background-color: #007bff;
+            color: white;
+        }
+        .tab-content {
+            background: white;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-top: none;
+            border-radius: 0 0 5px 5px;
+            min-height: 100px;
+        }
+        .panel {
+            display: none;
+        }
+        .panel.active {
+            display: block;
+        }
+        .hash-info {
+            margin-top: 20px;
+            padding: 10px;
+            background: #e9ecef;
+            border-left: 4px solid #007bff;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Navegación basada en Hash (#)</h2>
+    <p>Haz clic en las pestañas. Observa cómo cambia la URL y cómo puedes copiar y compartir el enlace directo a una sección.</p>
+
+    <!-- Pestañas de navegación -->
+    <ul class="nav-tabs">
+        <li><a href="#perfil" class="tab-link" data-target="perfil">Perfil</a></li>
+        <li><a href="#configuracion" class="tab-link" data-target="configuracion">Configuración</a></li>
+        <li><a href="#ayuda" class="tab-link" data-target="ayuda">Ayuda</a></li>
+    </ul>
+
+    <!-- Contenido de las pestañas -->
+    <div class="tab-content">
+        <div id="perfil" class="panel">
+            <h3>Sección de Perfil</h3>
+            <p>Aquí puedes ver y editar la información de tu usuario.</p>
+        </div>
+        <div id="configuracion" class="panel">
+            <h3>Sección de Configuración</h3>
+            <p>Ajusta las preferencias de tu cuenta y notificaciones.</p>
+        </div>
+        <div id="ayuda" class="panel">
+            <h3>Sección de Ayuda</h3>
+            <p>¿Tienes dudas? Consulta nuestras preguntas frecuentes o contacta soporte.</p>
+        </div>
+    </div>
+
+    <!-- Información en tiempo real del Hash -->
+    <div class="hash-info">
+        <strong>Hash actual detectado por JavaScript:</strong> <span id="hashDisplay">Ninguno</span>
+    </div>
+
+    <script>
+        // Función principal para mostrar la pestaña según el hash
+        function mostrarSeccionSegunHash() {
+            // location.hash obtiene la cadena que contiene el nombre del enlace (ej: "#perfil")
+            let hashActual = window.location.hash.substring(1); // Quitamos el '#'
+            
+            // Si no hay hash, por defecto abrimos "perfil"
+            if (!hashActual) {
+                hashActual = "perfil";
+            }
+
+            // Actualizamos el texto informativo en pantalla
+            document.getElementById('hashDisplay').textContent = window.location.hash || "(vacío)";
+
+            // Ocultar todos los paneles y quitar la clase 'active' a los enlaces
+            document.querySelectorAll('.panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            // Mostrar el panel correspondiente y activar su enlace
+            const panelActivo = document.getElementById(hashActual);
+            const enlaceActivo = document.querySelector(`.tab-link[data-target="${hashActual}"]`);
+
+            if (panelActivo && enlaceActivo) {
+                panelActivo.classList.add('active');
+                enlaceActivo.classList.add('active');
+            }
+        }
+
+        // 1. Ejecutar cuando la página carga por primera vez
+        window.addEventListener('DOMContentLoaded', mostrarSeccionSegunHash);
+
+        // 2. Ejecutar cada vez que el hash de la URL cambie (ej. al usar los botones de atrás/adelante del navegador)
+        window.addEventListener('hashchange', mostrarSeccionSegunHash);
+    </script>
+
+</body>
+</html>

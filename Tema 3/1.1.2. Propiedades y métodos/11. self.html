@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio simple: window.self</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        #resultado {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Uso de window.self</h1>
+    <p>Haz clic en el botón para comprobar si <code>self</code> apunta a la ventana actual:</p>
+
+    <button onclick="comprobarSelf()">Comprobar self</button>
+    
+    <div id="resultado"></div>
+
+    <script>
+        function comprobarSelf() {
+            // self es exactamente igual que window o this en el ámbito global
+            if (self === window) {
+                document.getElementById("resultado").textContent = "¡Comprobado! self apunta correctamente a la ventana actual.";
+            } else {
+                document.getElementById("resultado").textContent = "Algo extraño ocurre, self y window no coinciden.";
+            }
+        }
+    </script>
+
+</body>
+</html>

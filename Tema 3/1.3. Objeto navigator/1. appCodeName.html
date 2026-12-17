@@ -1,0 +1,87 @@
+appCodeName	Cadena que contiene el nombre en código del navegador.
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio JavaScript: Propiedad appCodeName y Navigator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #007bff;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        li strong {
+            color: #0056b3;
+        }
+        .warning {
+            font-size: 0.9em;
+            color: #d9534f;
+            background: #fdf7f7;
+            padding: 10px;
+            border-left: 4px solid #d9534f;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Información del Navegador (Objeto Navigator)</h2>
+        <p>Este script extrae los datos del navegador utilizando propiedades del objeto global <code>navigator</code>.</p>
+
+        <ul id="infoList">
+            <!-- Los datos se inyectarán aquí mediante JavaScript -->
+        </ul>
+
+        <div class="warning">
+            <strong>Nota:</strong> <code>navigator.appCodeName</code> es una propiedad obsoleta (deprecated) que por razones históricas de compatibilidad suele devolver siempre "Mozilla" en casi cualquier navegador actual.
+        </div>
+    </div>
+
+    <script>
+        // Obtenemos el elemento donde mostraremos la información
+        const infoList = document.getElementById('infoList');
+
+        // Recopilamos datos del objeto navigator
+        const datosNavegador = [
+            { label: "appCodeName (Nombre en código)", value: navigator.appCodeName },
+            { label: "appName (Nombre del navegador)", value: navigator.appName },
+            { label: "appVersion (Versión)", value: navigator.appVersion },
+            { label: "platform (Plataforma / Sistema operativo)", value: navigator.platform },
+            { label: "language (Idioma principal)", value: navigator.language },
+            { label: "cookieEnabled (Cookies habilitadas)", value: navigator.cookieEnabled ? "Sí" : "No" },
+            { label: "userAgent (Cadena completa del agente)", value: navigator.userAgent }
+        ];
+
+        // Generamos los elementos HTML dinámicamente
+        datosNavegador.forEach(item => {
+            const li = document.createElement('li');
+            li.innerHTML = `<strong>${item.label}:</strong> <br><span style="color: #555; font-family: monospace;">${item.value}</span>`;
+            infoList.appendChild(li);
+        });
+    </script>
+
+</body>
+</html>
