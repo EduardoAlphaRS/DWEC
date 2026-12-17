@@ -1,0 +1,38 @@
+concat() 	Une una o más cadenas y devuelve el resultado de esa unión.
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio con concat()</title>
+</head>
+<body>
+
+  <h2>Unir textos con concat()</h2>
+
+  <label for="nombre">Nombre:</label>
+  <input type="text" id="nombre" value="Ana">
+  <br><br>
+
+  <label for="apellido">Apellido:</label>
+  <input type="text" id="apellido" value="López">
+  <br><br>
+
+  <button onclick="unirTextos()">Unir con concat()</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function unirTextos() {
+      const nombre = document.getElementById("nombre").value;
+      const apellido = document.getElementById("apellido").value;
+
+      // Unimos nombre, un espacio y apellido
+      const saludo = "Hola, ".concat(nombre, " ", apellido, "!");
+
+      document.getElementById("resultado").textContent = saludo;
+    }
+  </script>
+
+</body>
+</html>

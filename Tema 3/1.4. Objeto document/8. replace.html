@@ -1,0 +1,44 @@
+replace() 	Busca una subcadena en la cadena y la reemplaza por la nueva cadena especificada.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio con replace()</title>
+</head>
+<body>
+
+  <h2>Reemplazar texto con replace()</h2>
+
+  <label for="texto">Escribe una frase:</label>
+  <input type="text" id="texto" value="Me gusta el perro y me gusta el gato">
+  <br><br>
+
+  <label for="buscar">Texto a buscar:</label>
+  <input type="text" id="buscar" value="gusta">
+  <br><br>
+
+  <label for="reemplazo">Reemplazar por:</label>
+  <input type="text" id="reemplazo" value="encanta">
+  <br><br>
+
+  <button onclick="reemplazarTexto()">Reemplazar con replace()</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function reemplazarTexto() {
+      const texto = document.getElementById("texto").value;
+      const buscar = document.getElementById("buscar").value;
+      const reemplazo = document.getElementById("reemplazo").value;
+
+      // Reemplaza la primera aparición de "buscar" por "reemplazo"
+      const nuevoTexto = texto.replace(buscar, reemplazo);
+
+      document.getElementById("resultado").textContent = nuevoTexto;
+    }
+  </script>
+
+</body>
+</html>

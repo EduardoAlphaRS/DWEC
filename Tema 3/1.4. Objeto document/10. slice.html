@@ -1,0 +1,47 @@
+slice() 	Extrae una parte de la cadena y devuelve una nueva cadena.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio con slice()</title>
+</head>
+<body>
+
+  <h2>Extraer parte de un texto con slice()</h2>
+
+  <label for="texto">Escribe una palabra o frase:</label>
+  <input type="text" id="texto" value="JavaScript">
+  <br><br>
+
+  <label for="inicio">Índice inicial (ej: 0 o -6):</label>
+  <input type="number" id="inicio" value="0">
+  <br><br>
+
+  <label for="fin">Índice final opcional (ej: 4; vacío = hasta el final):</label>
+  <input type="number" id="fin" value="4">
+  <br><br>
+
+  <button onclick="extraerTexto()">Extraer con slice()</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function extraerTexto() {
+      const texto = document.getElementById("texto").value;
+      const inicio = Number(document.getElementById("inicio").value);
+      const finValor = document.getElementById("fin").value;
+
+      // Si el campo "fin" está vacío, extraemos hasta el final de la cadena
+      const fragmento = finValor === ""
+        ? texto.slice(inicio)
+        : texto.slice(inicio, Number(finValor));
+
+      document.getElementById("resultado").textContent =
+        `Resultado de slice(): "${fragmento}"`;
+    }
+  </script>
+
+</body>
+</html>

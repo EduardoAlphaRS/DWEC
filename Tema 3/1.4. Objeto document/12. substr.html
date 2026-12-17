@@ -1,0 +1,47 @@
+substr() 	Extrae los caracteres de una cadena, comenzando en una determinada posición y con el número de caracteres indicado.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio con substr()</title>
+</head>
+<body>
+
+  <h2>Extraer caracteres con substr()</h2>
+
+  <label for="texto">Escribe una palabra o frase:</label>
+  <input type="text" id="texto" value="Programacion">
+  <br><br>
+
+  <label for="inicio">Posición inicial (ej: 0 o -4):</label>
+  <input type="number" id="inicio" value="0">
+  <br><br>
+
+  <label for="cantidad">Cantidad de caracteres (vacío = hasta el final):</label>
+  <input type="number" id="cantidad" value="7" min="0">
+  <br><br>
+
+  <button onclick="extraerConSubstr()">Extraer con substr()</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function extraerConSubstr() {
+      const texto = document.getElementById("texto").value;
+      const inicio = Number(document.getElementById("inicio").value);
+      const cantidadValor = document.getElementById("cantidad").value;
+
+      // Si no se indica cantidad, extrae desde "inicio" hasta el final
+      const fragmento = cantidadValor === ""
+        ? texto.substr(inicio)
+        : texto.substr(inicio, Number(cantidadValor));
+
+      document.getElementById("resultado").textContent =
+        `Resultado de substr(): "${fragmento}"`;
+    }
+  </script>
+
+</body>
+</html>

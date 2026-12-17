@@ -1,0 +1,50 @@
+search() 	Busca una subcadena en la cadena y devuelve la posición dónde se encontró.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio con search()</title>
+</head>
+<body>
+
+  <h2>Buscar posición con search()</h2>
+
+  <label for="texto">Escribe una palabra o frase:</label>
+  <input type="text" id="texto" value="Aprender JavaScript es genial">
+  <br><br>
+
+  <label for="patron">Texto o patrón a buscar:</label>
+  <input type="text" id="patron" value="JavaScript">
+  <br><br>
+
+  <button onclick="buscarConSearch()">Buscar con search()</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function buscarConSearch() {
+      const texto = document.getElementById("texto").value;
+      const patron = document.getElementById("patron").value;
+
+      const resultado = document.getElementById("resultado");
+
+      try {
+        // search() convierte un texto en expresión regular y busca la primera coincidencia
+        const regex = new RegExp(patron);
+        const posicion = texto.search(regex);
+
+        if (posicion === -1) {
+          resultado.textContent = `"${patron}" no se encontró en "${texto}" (devuelve -1).`;
+        } else {
+          resultado.textContent = `Se encontró en la posición ${posicion}.`;
+        }
+      } catch (error) {
+        resultado.textContent = "El patrón de búsqueda no es válido.";
+      }
+    }
+  </script>
+
+</body>
+</html>

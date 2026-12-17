@@ -1,0 +1,34 @@
+toUpperCase() 	Convierte una cadena en mayúsculas.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio con toUpperCase()</title>
+</head>
+<body>
+
+  <h2>Convertir texto a mayúsculas con toUpperCase()</h2>
+
+  <label for="texto">Escribe una palabra o frase:</label>
+  <input type="text" id="texto" value="hola mundo JavaScript">
+  <br><br>
+
+  <button onclick="convertirMayusculas()">Convertir a mayúsculas</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function convertirMayusculas() {
+      const texto = document.getElementById("texto").value;
+
+      // Convertimos la cadena a mayúsculas
+      const enMayusculas = texto.toUpperCase();
+
+      document.getElementById("resultado").textContent = enMayusculas;
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+split() 	Divide una cadena en un array de subcadenas.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio con split()</title>
+</head>
+<body>
+
+  <h2>Dividir texto en un array con split()</h2>
+
+  <label for="texto">Escribe una frase o lista:</label>
+  <input type="text" id="texto" value="manzana,pera,platano">
+  <br><br>
+
+  <label for="separador">Separador (ej: , o espacio o vacío):</label>
+  <input type="text" id="separador" value=",">
+  <br><br>
+
+  <button onclick="dividirTexto()">Dividir con split()</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function dividirTexto() {
+      const texto = document.getElementById("texto").value;
+      const separador = document.getElementById("separador").value;
+
+      // Dividimos la cadena en un array usando el separador indicado
+      const partes = texto.split(separador);
+
+      document.getElementById("resultado").textContent =
+        `Array (${partes.length} elementos): [${partes.map(p => `"${p}"`).join(", ")}] — Ejemplo índice 0: "${partes[0]}"`;
+    }
+  </script>
+
+</body>
+</html>

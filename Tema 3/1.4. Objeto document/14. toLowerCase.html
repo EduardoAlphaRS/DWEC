@@ -1,0 +1,34 @@
+toLowerCase() 	Convierte una cadena en minúsculas.
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio con toLowerCase()</title>
+</head>
+<body>
+
+  <h2>Convertir texto a minúsculas con toLowerCase()</h2>
+
+  <label for="texto">Escribe una palabra o frase:</label>
+  <input type="text" id="texto" value="HOLA MUNDO JavaScript">
+  <br><br>
+
+  <button onclick="convertirMinusculas()">Convertir a minúsculas</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    function convertirMinusculas() {
+      const texto = document.getElementById("texto").value;
+
+      // Convertimos la cadena a minúsculas
+      const enMinusculas = texto.toLowerCase();
+
+      document.getElementById("resultado").textContent = enMinusculas;
+    }
+  </script>
+
+</body>
+</html>
